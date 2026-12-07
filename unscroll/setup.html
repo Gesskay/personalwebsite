@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unscroll setup</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4efe6;--card:#fffdf9;--ink:#17202a;--mute:#6b7178;--line:#e6dfd3;--pri:#0f4c4a;--acc:#ff6a3d;--soft:#ece6da}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1416;--card:#172024;--ink:#eef0ea;--mute:#98a2a6;--line:#263236;--pri:#4fc3b4;--acc:#ff7b52;--soft:#223035}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;padding:0 0 40px}
+header{background:#0f4c4a;color:#f4efe6;padding:calc(24px + env(safe-area-inset-top)) 20px 56px}
+header h1{margin:8px 0 6px;font-size:30px;line-height:1.1}
+header p{margin:0;opacity:.85}
+header a{color:#f4efe6}
+main{max-width:640px;margin:-36px auto 0;padding:0 14px}
+section{background:var(--card);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+h2{font-size:20px;margin:0 0 4px;line-height:1.2}
+h2 small{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+ol{padding-left:22px;margin:10px 0 0}
+li{margin:8px 0}
+.act{display:inline-block;background:var(--soft);border-radius:8px;padding:0 7px;font-weight:700;white-space:nowrap}
+.var{display:inline-block;background:#2f6fe4;color:#fff;border-radius:7px;padding:0 7px;font-weight:600;font-size:14px;white-space:nowrap}
+code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
+.tip{border-left:4px solid var(--acc);padding:8px 12px;background:var(--soft);border-radius:0 12px 12px 0;margin-top:12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td{padding:7px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+.mute{color:var(--mute);font-size:14px}
+.copy{font:inherit;font-size:13px;font-weight:700;border:0;background:var(--pri);color:#fff;border-radius:999px;padding:4px 10px;margin-left:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="./#home">‹ Back to Unscroll</a><h1>Set up Unscroll on your iPhone</h1><p>About 15 minutes, once. You'll make two shortcuts and one automation per app you want to gate.</p></header>
+<main>
+
+<section><h2><small>How it works</small>The idea in one minute</h2>
+<p>When you open Instagram, an iPhone automation runs the <b>Unscroll Gate</b> shortcut. If you hold a valid pass, nothing happens and you stay in Instagram. If not, it opens Unscroll, which decides: blocked (schedule running), intention (counted, timed open), or free. When Unscroll lets you in, it runs <b>Unscroll Pass</b>, which saves the pass's end time and sends you back to the app.</p>
+<p class="mute">It's softer than a real blocker: you could switch the automations off in Settings. The friction is the point, and your partner gets an email whenever you push through it.</p></section>
+
+<section><h2><small>Step 1</small>Put Unscroll on your Home Screen</h2>
+<ol>
+<li>Open <b>this site in Safari</b>: <code class="host">gesskay.github.io/unscroll</code></li>
+<li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li>
+<li><b>Turn off “Open as Web App”</b>, then tap <b>Add</b>.</li>
+</ol>
+<div class="tip">Why off? Shortcuts always opens links in Safari, and a web app on the Home Screen keeps its data separately from Safari. With it off, the icon opens Safari and everything (counts, XP, schedules) stays in one place.</div></section>
+
+<section><h2><small>Step 2</small>Make the “Unscroll Pass” shortcut</h2>
+<p class="mute">This one saves a pass and takes you back to the app. Unscroll runs it for you.</p>
+<ol>
+<li>Open the <b>Shortcuts</b> app, tap <b>+</b>, and name it exactly <code>Unscroll Pass</code> <button class="copy" data-c="Unscroll Pass">Copy</button></li>
+<li>Add <span class="act">Split Text</span>. Tap its text field and pick <span class="var">Shortcut Input</span>. Change “New Lines” to <b>Custom</b> and type <code>|</code> (the vertical bar).</li>
+<li>Add <span class="act">Get Item from List</span>: it should say <b>Get First Item from</b> <span class="var">Split Text</span>.</li>
+<li>Add another <span class="act">Get Item from List</span>. Change First Item to <b>Item At Index</b>, index <b>2</b>, from <span class="var">Split Text</span>.</li>
+<li>Add another <span class="act">Get Item from List</span>: <b>Last Item</b> from <span class="var">Split Text</span>.</li>
+<li>Add <span class="act">Text</span> and put <span class="var">Item from List 2</span> in it (the middle one, the pass time).</li>
+<li>Add <span class="act">Save File</span>. Tap the arrow to expand it:
+ <ul><li>It saves <span class="var">Text</span></li><li><b>Ask Where to Save</b>: off</li>
+ <li><b>Subpath</b>: type <code>unscroll-</code>, insert <span class="var">Item from List</span> (the first one), then type <code>.txt</code></li>
+ <li><b>Overwrite If File Exists</b>: on</li></ul></li>
+<li>Add <span class="act">Open URLs</span> with <span class="var">Item from List 3</span> (the last one).</li>
+<li>Tap Done.</li>
+</ol>
+<div class="tip">If the top of the shortcut says “Receive <b>Any</b> input from <b>Nowhere</b>”, that's fine. Unscroll passes text to it through a link.</div></section>
+
+<section><h2><small>Step 3</small>Make the “Unscroll Gate” shortcut</h2>
+<p class="mute">This one checks for a pass, and opens Unscroll if there isn't one.</p>
+<ol>
+<li>New shortcut, named exactly <code>Unscroll Gate</code> <button class="copy" data-c="Unscroll Gate">Copy</button></li>
+<li>Add <span class="act">Get File from Folder</span>. Folder: <b>Shortcuts</b>. Path: type <code>unscroll-</code>, insert <span class="var">Shortcut Input</span>, type <code>.txt</code>. Expand it and turn <b>Error If Not Found</b> off.</li>
+<li>Add <span class="act">Get Numbers from Input</span> with <span class="var">File</span>.</li>
+<li>Add <span class="act">Format Date</span>: <span class="var">Current Date</span>, Date Format <b>Custom</b>, format string <code>yyyyMMddHHmm</code> <button class="copy" data-c="yyyyMMddHHmm">Copy</button></li>
+<li>Add <span class="act">If</span>: <span class="var">Numbers</span> <b>is greater than</b> <span class="var">Formatted Date</span>.</li>
+<li>Inside the If (before “Otherwise”), add <span class="act">Stop This Shortcut</span>. You can delete the empty “Otherwise”.</li>
+<li>After “End If”, add <span class="act">Open URLs</span> with: <code class="gurl">https://gesskay.github.io/unscroll/?gate=</code> then insert <span class="var">Shortcut Input</span> right after the <code>=</code>. <button class="copy gcopy" data-c="https://gesskay.github.io/unscroll/?gate=">Copy</button></li>
+<li>Tap Done.</li>
+</ol></section>
+
+<section><h2><small>Step 4</small>One automation per app</h2>
+<p class="mute">Do this for each app you want Unscroll to control. Instagram shown here.</p>
+<ol>
+<li>In Shortcuts, tap <b>Automation</b> at the bottom, then <b>+</b> (or New Automation).</li>
+<li>Choose <b>App</b>. Tap <b>Choose</b>, pick <b>Instagram</b>. Keep <b>Is Opened</b> ticked.</li>
+<li>Select <b>Run Immediately</b> and turn <b>Notify When Run</b> off. Tap Next.</li>
+<li>Pick <b>New Blank Automation</b>.</li>
+<li>Add <span class="act">Text</span> and type the app's gate code: <code>instagram</code></li>
+<li>Add <span class="act">Run Shortcut</span>, choose <b>Unscroll Gate</b>. Tap the arrow and set <b>Input</b> to <span class="var">Text</span>. Turn <b>Show While Running</b> off.</li>
+<li>Tap Done.</li>
+</ol>
+<p><b>Gate codes</b> (type these exactly, lowercase):</p>
+<table>
+<tr><td>Instagram</td><td><code>instagram</code></td></tr><tr><td>YouTube</td><td><code>youtube</code></td></tr>
+<tr><td>Netflix</td><td><code>netflix</code></td></tr><tr><td>LinkedIn</td><td><code>linkedin</code></td></tr>
+<tr><td>Reddit</td><td><code>reddit</code></td></tr><tr><td>X (Twitter)</td><td><code>x</code></td></tr>
+<tr><td>TikTok</td><td><code>tiktok</code></td></tr><tr><td>Facebook</td><td><code>facebook</code></td></tr>
+<tr><td>Snapchat</td><td><code>snapchat</code></td></tr><tr><td>WhatsApp</td><td><code>whatsapp</code></td></tr>
+<tr><td>Threads</td><td><code>threads</code></td></tr><tr><td>Zomato</td><td><code>zomato</code></td></tr>
+<tr><td>Swiggy</td><td><code>swiggy</code></td></tr><tr><td>Prime Video</td><td><code>primevideo</code></td></tr>
+<tr><td>JioHotstar</td><td><code>hotstar</code></td></tr>
+</table>
+<div class="tip">For an app not in this list, add it in Unscroll under Schedules › Blocked & allowed apps. Unscroll shows you its gate code.</div></section>
+
+<section><h2><small>Step 5</small>Test it</h2>
+<ol>
+<li>In Unscroll, tap your initial (top left) › <b>Run test</b>. Safari asks to open Shortcuts: tap <b>Open</b>. The Shortcuts app should open. In the Files app, iCloud Drive › Shortcuts now has <code>unscroll-test.txt</code>.</li>
+<li>Open Instagram. You should land on an Unscroll screen. If a schedule is running, it's the block screen. Otherwise you bounce straight back with a pass.</li>
+<li>Add your partner in the <b>Partner</b> tab, tap <b>Send test email</b>, and ask them to click <b>Activate</b> in the email from FormSubmit.</li>
+</ol>
+<div class="tip">Each time Unscroll sends you back, Safari asks “Open in Shortcuts?”. Tap Open. That one extra tap is part of the friction.</div></section>
+
+<section><h2><small>Good to know</small>Limits of the free version</h2>
+<ul>
+<li>Apps without an automation can't be blocked, even with “All apps” schedules.</li>
+<li>A pass that's already running isn't cut short if you start a manual session. Keep the free pass short (Settings, default 60 min) to keep this tight.</li>
+<li>Websites in Safari (like instagram.com) aren't gated. Consider Settings › Screen Time › Content & Privacy › Limit Adult Websites › Never Allow to block those domains.</li>
+<li>All data is in Safari on this phone. Clearing Safari's history and website data erases it, so copy a backup from Settings now and then.</li>
+</ul></section>
+</main>
+<script>
+{const base = location.origin + location.pathname.replace(/[^/]*$/, ''); if (location.protocol === 'https:') { document.querySelectorAll('.host').forEach(e => e.textContent = base.replace(/^https:\/\//, '').replace(/\/$/, '')); document.querySelectorAll('.gurl').forEach(e => e.textContent = base + '?gate='); document.querySelectorAll('.gcopy').forEach(e => e.dataset.c = base + '?gate='); }}
+document.addEventListener('click', async e => { const b = e.target.closest('.copy'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Copy failed'; } setTimeout(() => b.textContent = 'Copy', 1500); });
+</script>
+</body>
+</html>
