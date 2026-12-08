@@ -171,6 +171,17 @@ function settle() {
   save();
 }
 
+/* ---------- widget code (for the Scriptable widget) ---------- */
+function widgetCode() {
+  const d = {v: 1, s: S.schedules.filter(s => s.on).map(s => ({n: s.name, e: s.emoji, a: s.start, b: s.end, d: s.days}))};
+  return 'UNS1:' + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+async function copyWidgetCode() {
+  const c = widgetCode();
+  try { await navigator.clipboard.writeText(c); S.widgetCode = c; save(); toast('Widget code copied'); render(); }
+  catch (e) { sheet(`<h2>Widget code</h2><p class="mute" style="text-align:center">Select all and copy.</p><textarea readonly>${esc(c)}</textarea>`); S.widgetCode = c; save(); }
+}
+
 /* ---------- streak & quests ---------- */
 function streak() {
   let n = 0; const today = new Date();
@@ -284,7 +295,8 @@ const svg = {
   ppl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M16 14.5c2.6 0 4.7 1.6 5.5 4.5"/></svg>',
 };
 const TABS = [['home','Home','home'],['sched','Schedules','cal'],['board','Ranks','cup'],['time','Screen Time','hour'],['social','Partner','ppl']];
-let tab = (location.hash.slice(1) || 'home'); if (!TABS.some(t => t[0] === tab)) tab = 'home';
+const HASH_ACTS = {start: () => (manualState() || activeSched()) ? toast('A session is already running') : startSheet(), logtoday: () => reviewSheet('today'), review: () => reviewSheet('yesterday')};
+let tab = (location.hash.slice(1) || 'home'); const bootAct = HASH_ACTS[tab]; if (!TABS.some(t => t[0] === tab)) tab = 'home';
 
 /* ---------- render ---------- */
 function render() {
@@ -351,7 +363,8 @@ function sched() {
   const row = s => `<div class="item${s.on ? '' : ' off'}"><span class="sav">${esc(s.emoji)}</span><span style="flex:1;min-width:0"><b class="t">${esc(s.name)}</b>${oc && oc.s.id === s.id ? '<span class="live">LIVE</span>' : ''}
       <div class="mute">${hm(s.start)} – ${hm(s.end)} · ${daysLabel(s.days)}</div><div style="margin-top:4px"><span class="badge">⚡ +${s.xp} XP</span> <span class="mute">${s.type === 'all' ? 'All apps' : 'Block list'}</span></div></span>
       <button class="sbtn" data-edit="${s.id}">Edit</button></div>`;
-  return `<section class="card"><h2>Your schedules</h2><p class="mute" style="margin:4px 0 0">Blocking turns on by itself in these windows.</p>
+  const stale = S.widgetCode && S.widgetCode !== widgetCode();
+  return (stale ? `<section class="card" style="background:var(--xpbg)"><b>Your widget is out of date.</b><p class="mute" style="margin:4px 0 10px">Schedules changed. Copy the new code and paste it into the widget's Parameter.</p><button class="sbtn pri" data-act="wcode">Copy widget code</button></section>` : '') + `<section class="card"><h2>Your schedules</h2><p class="mute" style="margin:4px 0 0">Blocking turns on by itself in these windows.</p>
     <div class="list">${S.schedules.map(row).join('') || '<p class="mute">No schedules yet.</p>'}
     <button class="item" data-act="lists"><span class="sav">🔒</span><span style="flex:1"><b class="t">Blocked & allowed apps</b><div class="mute">${S.blockList.length} blocked · ${S.allowList.length} always allowed</div></span>›</button></div>
     <div style="height:14px"></div><button class="btn" data-edit="new">+ New schedule</button></section>
@@ -618,6 +631,7 @@ function profileSheet() {
     <p class="note">Outside schedules, opening a gated app gives you a pass this long (it never runs into a schedule). Shorter is stricter.</p>
     <div style="height:8px"></div><button class="btn" id="ysave">Save</button></div>
     <div class="box"><b>iPhone setup guide</b><p class="note">How to connect Unscroll to your apps with Shortcuts.</p><div style="height:6px"></div><a class="sbtn pri" style="display:inline-block;text-decoration:none" href="setup.html">Open the guide</a></div>
+    <div class="box"><b>Home Screen widget</b><p class="note">Shows the block running now with a live countdown, or when the next one starts. Needs the free Scriptable app (see step 6 of the guide).</p><div style="height:6px"></div><button class="sbtn pri" data-act="wcode">Copy widget code</button></div>
     <div class="box"><b>Test your iPhone setup</b><p class="note">Runs your “${PASS_SHORTCUT}” shortcut with a test pass. If it's set up right, the Shortcuts app opens and a file “unscroll-test.txt” appears in Files › iCloud Drive › Shortcuts.</p>
       <div style="height:6px"></div><button class="sbtn pri" id="ytest">Run test</button> <button class="sbtn" id="ygate">Preview the gate screen</button></div>
     <div class="box"><b>Backup</b><p class="note">Everything lives in this browser only. Copy a backup now and then, and paste it here to restore.</p>
@@ -697,6 +711,7 @@ document.addEventListener('click', e => {
   const tb = t.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; history.replaceState(null, '', '#' + tab); render(); scrollTo(0, 0); return; }
   if (t.closest('#sheet') || t.closest('#gate')) {
     const a = t.closest('[data-act]'); if (a && a.dataset.act === 'lists') { closeSheet(); listsSheet(); }
+    if (a && a.dataset.act === 'wcode') copyWidgetCode();
     return;
   }
   const al = t.closest('[data-alert]'); if (al) { const k = al.dataset.alert; const flip = () => { S.alerts[k] = !S.alerts[k]; save(); render(); }; S.alerts[k] ? guarded('partner alerts', flip) : flip(); return; }
@@ -709,7 +724,7 @@ document.addEventListener('click', e => {
     break: takeBreak, endbreak: endBreak, giveup: giveUp, lists: listsSheet, addint: () => intentionSheet(),
     review: () => reviewSheet('yesterday'), logtoday: () => reviewSheet('today'), tip: tipSheet,
     reward: () => { const q = quest(); toast(q.reward ? 'Bonus already claimed today' : `Finish all three quests for +15 XP (${['review','tip','session'].filter(k => q[k]).length}/3)`); },
-    partner: partnerSheet, profile: profileSheet,
+    partner: partnerSheet, profile: profileSheet, wcode: copyWidgetCode,
     test: () => { sendMail(`Unscroll: ${S.name} added you as their accountability partner`, `Hi${S.partner.name ? ' ' + S.partner.name : ''}! ${S.name} chose you as their accountability partner for screen time. You'll get a short email when they give up a focus session, unlock a blocked app, or go over a daily app limit. If you received an "Activate" email from FormSubmit, please click it so these alerts can reach you.`)
       .then(ok => { if (ok) { S.partner.tested = true; save(); render(); toast('Sent. Ask them to click Activate.'); } else { render(); toast("Couldn't send yet. Check the connection and retry."); } }); },
     flush: () => flush().then(ok => { render(); toast(ok ? 'All sent' : 'Still failing'); }),
@@ -721,6 +736,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { fl
 /* ---------- boot ---------- */
 render();
 const q = new URLSearchParams(location.search);
+if (bootAct && !q.get('gate')) { history.replaceState(null, '', '#home'); bootAct(); }
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (HASH_ACTS[h]) { history.replaceState(null, '', '#' + tab); closeSheet(); HASH_ACTS[h](); } });
 if (q.get('gate')) { const gid = q.get('gate'); history.replaceState(null, '', location.pathname + '#home'); tab = 'home'; showGate(gid); }
 flush();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -119,6 +119,19 @@ td:last-child{text-align:right}
 </ol>
 <div class="tip">Each time Unscroll sends you back, Safari asks “Open in Shortcuts?”. Tap Open. That one extra tap is part of the friction.</div></section>
 
+<section id="widget"><h2><small>Step 6 (optional)</small>Add the Home Screen widget</h2>
+<p class="mute">Web apps can't have widgets of their own, so this uses Scriptable, a free app that runs small scripts as widgets. It shows the block that's running with a live countdown, or when the next one starts, plus Focus and Log time buttons. It also works on the Lock Screen.</p>
+<ol>
+<li>Install <b>Scriptable</b> from the App Store (free).</li>
+<li>Tap <button class="copy" id="cpw">Copy widget script</button> on this page.</li>
+<li>Open Scriptable, tap <b>+</b>, paste, and rename the script (tap the title at the top) to <code>Unscroll</code>. Tap Done.</li>
+<li>In Unscroll, tap your initial (top left) › <b>Copy widget code</b>.</li>
+<li>Long-press your Home Screen › <b>Edit</b> › <b>Add Widget</b> › <b>Scriptable</b>. Pick the <b>medium</b> size (small and Lock Screen work too).</li>
+<li>Long-press the new widget › <b>Edit Widget</b>. Script: <b>Unscroll</b>. Parameter: paste the widget code. When Interacting: <b>Run Script</b>.</li>
+</ol>
+<div class="mock"><div class="mh">Medium widget during a block</div><div class="a" style="background:#0f4c4a;display:block"><div style="color:#ff6a3d;font-size:11px;font-weight:800">BLOCKING NOW</div><div style="font-weight:800;font-size:17px">🌙 Wind down</div><div style="font:800 26px ui-monospace,monospace">2:31:07</div><div style="opacity:.7;font-size:12px">until 6:00 AM</div></div></div>
+<div class="tip">The widget knows your schedules but not your XP or streak, since those live in Safari. If you change your schedules, Unscroll shows a reminder on the Schedules tab to copy a fresh code into the widget. It also can't tell when you've given up a block early.</div></section>
+
 <section><h2><small>Good to know</small>Limits of the free version</h2>
 <ul>
 <li>Apps without an automation can't be blocked, even with “All apps” schedules.</li>
@@ -129,7 +142,9 @@ td:last-child{text-align:right}
 </main>
 <script>
 {const base = location.origin + location.pathname.replace(/[^/]*$/, ''); if (location.protocol === 'https:') { document.querySelectorAll('.host').forEach(e => e.textContent = base.replace(/^https:\/\//, '').replace(/\/$/, '')); document.querySelectorAll('.gurl').forEach(e => e.textContent = base + '?gate='); document.querySelectorAll('.gcopy').forEach(e => e.dataset.c = base + '?gate='); }}
-document.addEventListener('click', async e => { const b = e.target.closest('.copy'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Copy failed'; } setTimeout(() => b.textContent = 'Copy', 1500); });
+let WJS = ''; fetch('widget.js', {cache: 'no-store'}).then(r => r.text()).then(t => WJS = t).catch(() => {});
+document.getElementById('cpw').addEventListener('click', e => { const b = e.target; if (!WJS) { location.href = 'widget.js'; return; } navigator.clipboard.writeText(WJS).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy widget script', 1800); }, () => { location.href = 'widget.js'; }); });
+document.addEventListener('click', async e => { const b = e.target.closest('.copy'); if (!b || b.id === 'cpw') return; try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Copy failed'; } setTimeout(() => b.textContent = 'Copy', 1500); });
 </script>
 </body>
 </html>
