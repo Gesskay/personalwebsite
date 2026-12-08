@@ -29,6 +29,14 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 td{padding:7px 4px;border-bottom:1px solid var(--line)}
 td:last-child{text-align:right}
 .mute{color:var(--mute);font-size:14px}
+.mock{background:#1c1c1e;border-radius:18px;padding:12px;margin-top:14px;color:#fff;font:15px/1.4 -apple-system,system-ui,sans-serif}
+.mock .mh{color:#8e8e93;font-size:13px;font-weight:600;margin:2px 4px 8px}
+.mock .a{background:#2c2c2e;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.mock .a.in{margin-left:22px}
+.mock .a i{font-style:normal;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px;flex:none}
+.mock .v{background:#0a84ff33;color:#64a8ff;border-radius:6px;padding:0 5px;font-weight:600;white-space:nowrap}
+.mock .k{color:#8e8e93;font-size:13px;display:block}
+.mock .t{background:#3a3a3c;border-radius:6px;padding:0 5px}
 .copy{font:inherit;font-size:13px;font-weight:700;border:0;background:var(--pri);color:#fff;border-radius:999px;padding:4px 10px;margin-left:6px;cursor:pointer}
 </style>
 </head>
@@ -64,7 +72,7 @@ td:last-child{text-align:right}
 <li>Add <span class="act">Open URLs</span> with <span class="var">Item from List 3</span> (the last one).</li>
 <li>Tap Done.</li>
 </ol>
-<div class="tip">If the top of the shortcut says “Receive <b>Any</b> input from <b>Nowhere</b>”, that's fine. Unscroll passes text to it through a link.</div></section>
+<div class="mock"><div class="mh">Finished “Unscroll Pass” should look like this</div><div class="a"><i style="background:#ff9f0a">≡</i><div>Split <span class="v">Shortcut Input</span> by <span class="t">Custom</span> <span class="t">|</span></div></div><div class="a"><i style="background:#ff9f0a">☰</i><div>Get <span class="t">First Item</span> from <span class="v">Split Text</span></div></div><div class="a"><i style="background:#ff9f0a">☰</i><div>Get <span class="t">Item At Index</span> <span class="t">2</span> from <span class="v">Split Text</span></div></div><div class="a"><i style="background:#ff9f0a">☰</i><div>Get <span class="t">Last Item</span> from <span class="v">Split Text</span></div></div><div class="a"><i style="background:#ff9f0a">T</i><div><span class="v">Item from List 2</span></div></div><div class="a"><i style="background:#0a84ff">⤓</i><div>Save <span class="v">Text</span><span class="k">Ask Where to Save: off · Subpath: unscroll-<span class="v">Item from List</span>.txt · Overwrite If File Exists: on</span></div></div><div class="a"><i style="background:#30b0c7">↗</i><div>Open <span class="v">Item from List 3</span></div></div></div><div class="tip">If the top of the shortcut says “Receive <b>Any</b> input from <b>Nowhere</b>”, that's fine. Unscroll passes text to it through a link.</div></section>
 
 <section><h2><small>Step 3</small>Make the “Unscroll Gate” shortcut</h2>
 <p class="mute">This one checks for a pass, and opens Unscroll if there isn't one.</p>
@@ -77,7 +85,7 @@ td:last-child{text-align:right}
 <li>Inside the If (before “Otherwise”), add <span class="act">Stop This Shortcut</span>. You can delete the empty “Otherwise”.</li>
 <li>After “End If”, add <span class="act">Open URLs</span> with: <code class="gurl">https://gesskay.github.io/unscroll/?gate=</code> then insert <span class="var">Shortcut Input</span> right after the <code>=</code>. <button class="copy gcopy" data-c="https://gesskay.github.io/unscroll/?gate=">Copy</button></li>
 <li>Tap Done.</li>
-</ol></section>
+</ol><div class="mock"><div class="mh">Finished “Unscroll Gate” should look like this</div><div class="a"><i style="background:#0a84ff">⤒</i><div>Get file from <span class="t">Shortcuts</span> at path unscroll-<span class="v">Shortcut Input</span>.txt<span class="k">Error If Not Found: off</span></div></div><div class="a"><i style="background:#8e8e93">#</i><div>Get numbers from <span class="v">File</span></div></div><div class="a"><i style="background:#ff9f0a">◷</i><div>Format <span class="v">Current Date</span><span class="k">Date Format: Custom · Format String: yyyyMMddHHmm</span></div></div><div class="a"><i style="background:#8e8e93">⋔</i><div>If <span class="v">Numbers</span> is greater than <span class="v">Formatted Date</span></div></div><div class="a in"><i style="background:#ff453a">■</i><div>Stop this shortcut</div></div><div class="a"><i style="background:#8e8e93">⋔</i><div>End If</div></div><div class="a"><i style="background:#30b0c7">↗</i><div>Open https://gursehaj.in/unscroll/?gate=<span class="v">Shortcut Input</span></div></div></div></section>
 
 <section><h2><small>Step 4</small>One automation per app</h2>
 <p class="mute">Do this for each app you want Unscroll to control. Instagram shown here.</p>
@@ -90,7 +98,7 @@ td:last-child{text-align:right}
 <li>Add <span class="act">Run Shortcut</span>, choose <b>Unscroll Gate</b>. Tap the arrow and set <b>Input</b> to <span class="var">Text</span>. Turn <b>Show While Running</b> off.</li>
 <li>Tap Done.</li>
 </ol>
-<p><b>Gate codes</b> (type these exactly, lowercase):</p>
+<div class="mock"><div class="mh">Finished automation (Instagram) should look like this</div><div class="mh" style="color:#fff">When Instagram is opened · Run Immediately</div><div class="a"><i style="background:#ff9f0a">T</i><div>instagram</div></div><div class="a"><i style="background:#5e5ce6">▶</i><div>Run <span class="t">Unscroll Gate</span><span class="k">Input: <span class="v">Text</span> · Show While Running: off</span></div></div></div><p><b>Gate codes</b> (type these exactly, lowercase):</p>
 <table>
 <tr><td>Instagram</td><td><code>instagram</code></td></tr><tr><td>YouTube</td><td><code>youtube</code></td></tr>
 <tr><td>Netflix</td><td><code>netflix</code></td></tr><tr><td>LinkedIn</td><td><code>linkedin</code></td></tr>
